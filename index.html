@@ -1,0 +1,2903 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>YouTube Thumbnail Downloader Pro — HD/MaxRes Thumbnail Download</title>
+  <meta name="description" content="Download YouTube thumbnails in MaxRes, HQ, MQ, SD sizes. Fast, mobile-friendly, AdSense-safe tool with history, favorites, preview frames, and readability checker." />
+  <meta name="keywords" content="youtube thumbnail downloader, maxres thumbnail, hd thumbnail, youtube thumbnail download, shorts thumbnail, thumbnail preview" />
+  <link rel="canonical" href="" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="YouTube Thumbnail Downloader Pro" />
+  <meta property="og:description" content="Download YouTube thumbnails in MaxRes/HQ/MQ/SD. Mobile-friendly, AdSense-safe." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <meta property="og:url" content="" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="YouTube Thumbnail Downloader Pro" />
+  <meta name="twitter:description" content="Download YouTube thumbnails in MaxRes/HQ/MQ/SD. Mobile-friendly, AdSense-safe." />
+  <meta name="twitter:image" content="" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <style>
+    :root{
+      --bg0:#f6f7fb;
+      --bg1:#ffffff;
+      --text:#0e1222;
+      --muted:#61667a;
+      --stroke:rgba(15, 23, 42, .10);
+      --shadow: 0 10px 30px rgba(15, 23, 42, .08);
+      --shadow2: 0 6px 18px rgba(15, 23, 42, .10);
+
+      --accent:#6d28d9;
+      --accent2:#22c55e;
+
+      --radius-xl:22px;
+      --radius-lg:18px;
+      --radius-md:14px;
+
+      --pad:16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+
+      --card-grad-1: linear-gradient(135deg, rgba(109,40,217,.14), rgba(59,130,246,.12));
+      --card-grad-2: linear-gradient(135deg, rgba(34,197,94,.14), rgba(16,185,129,.12));
+      --card-grad-3: linear-gradient(135deg, rgba(244,63,94,.14), rgba(249,115,22,.12));
+      --card-grad-4: linear-gradient(135deg, rgba(14,165,233,.14), rgba(99,102,241,.12));
+
+      --good:#16a34a;
+      --warn:#f59e0b;
+      --bad:#ef4444;
+    }
+
+    [data-theme="dark"]{
+      --bg0:#0b1020;
+      --bg1:#0f1630;
+      --text:#eef2ff;
+      --muted:#a7b0d0;
+      --stroke:rgba(226,232,240,.12);
+      --shadow: 0 12px 36px rgba(0,0,0,.35);
+      --shadow2: 0 8px 22px rgba(0,0,0,.30);
+
+      --card-grad-1: linear-gradient(135deg, rgba(167,139,250,.16), rgba(56,189,248,.12));
+      --card-grad-2: linear-gradient(135deg, rgba(74,222,128,.16), rgba(16,185,129,.10));
+      --card-grad-3: linear-gradient(135deg, rgba(251,113,133,.16), rgba(249,115,22,.10));
+      --card-grad-4: linear-gradient(135deg, rgba(56,189,248,.16), rgba(99,102,241,.12));
+    }
+
+    [data-accent="purple"]{ --accent:#6d28d9; }
+    [data-accent="blue"]{ --accent:#2563eb; }
+    [data-accent="green"]{ --accent:#16a34a; }
+    [data-accent="pink"]{ --accent:#db2777; }
+    [data-accent="orange"]{ --accent:#ea580c; }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: "Open Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(109,40,217,.10), transparent 60%),
+        radial-gradient(900px 500px at 90% 0%, rgba(34,197,94,.08), transparent 55%),
+        radial-gradient(900px 500px at 50% 110%, rgba(14,165,233,.08), transparent 55%),
+        var(--bg0);
+      overflow-x:hidden;
+    }
+
+    h1,h2,h3,h4,h5{
+      font-family:"Montserrat", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      margin:0;
+      letter-spacing: .2px;
+    }
+    a{ color:inherit; }
+    .app{
+      min-height:100%;
+      padding-bottom: calc(84px + var(--safe-bottom));
+    }
+
+    /* Top App Bar */
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:40;
+      backdrop-filter: blur(10px);
+      background: color-mix(in srgb, var(--bg1) 76%, transparent);
+      border-bottom:1px solid var(--stroke);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, .06);
+    }
+    [data-theme="dark"] .topbar{
+      background: color-mix(in srgb, var(--bg1) 70%, transparent);
+      box-shadow: 0 8px 22px rgba(0,0,0,.30);
+    }
+    .topbar-inner{
+      padding: calc(10px + var(--safe-top)) var(--pad) 12px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 180px;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:14px;
+      display:grid;place-items:center;
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 35%, #22c55e));
+      box-shadow: 0 10px 20px rgba(109,40,217,.20);
+      color:white;
+    }
+    .brand-title{
+      display:flex;
+      flex-direction:column;
+      line-height:1.05;
+    }
+    .brand-title strong{ font-size: 14px; }
+    .brand-title span{
+      font-size: 12px;
+      color:var(--muted);
+      font-weight:600;
+    }
+
+    .searchbar{
+      flex:1;
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius: 999px;
+      background: var(--bg1);
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow2);
+    }
+    .searchbar i{ color: var(--muted); }
+    .searchbar input{
+      border:0;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      width:100%;
+      font-size:14px;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .iconbtn{
+      width:42px;height:42px;border-radius:14px;
+      border:1px solid var(--stroke);
+      background: var(--bg1);
+      color:var(--text);
+      box-shadow: var(--shadow2);
+      display:grid;place-items:center;
+      cursor:pointer;
+      position:relative;
+      overflow:hidden;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .iconbtn:active{ transform: scale(.98); }
+    .iconbtn .dot{
+      position:absolute; right:10px; top:10px;
+      width:8px;height:8px;border-radius:50%;
+      background: var(--accent2);
+      display:none;
+    }
+
+    /* Main */
+    .container{
+      padding: 16px var(--pad) 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .grid{
+      display:grid;
+      gap:14px;
+    }
+    @media(min-width: 860px){
+      .grid.cols-2{ grid-template-columns: 1.1fr .9fr; }
+      .grid.cols-3{ grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .card{
+      background: var(--bg1);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card.pad{ padding: 16px; }
+    .card-head{
+      padding: 14px 16px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card-title{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      min-width: 0;
+    }
+    .chip{
+      padding:6px 10px;
+      border-radius: 999px;
+      font-size:12px;
+      font-weight:700;
+      border:1px solid var(--stroke);
+      color:var(--muted);
+      background: color-mix(in srgb, var(--bg1) 88%, transparent);
+      white-space:nowrap;
+    }
+    .hero{
+      background: var(--card-grad-1);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      border:1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(800px 240px at 20% 0%, rgba(255,255,255,.35), transparent 55%);
+      pointer-events:none;
+      opacity:.6;
+    }
+    [data-theme="dark"] .hero::after{ opacity:.25; }
+    .hero h1{
+      font-size: 18px;
+      margin-bottom:8px;
+    }
+    .hero p{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-weight:600;
+      line-height:1.35;
+      font-size: 13px;
+    }
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .btn{
+      border:0;
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-weight:800;
+      font-family:"Montserrat", sans-serif;
+      letter-spacing:.2px;
+      font-size: 13px;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+      position:relative;
+      overflow:hidden;
+      min-height: 44px;
+    }
+    .btn:active{ transform: scale(.98); }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 40%, #22c55e));
+      color:white;
+      box-shadow: 0 14px 28px rgba(109,40,217,.22);
+    }
+    .btn.soft{
+      background: color-mix(in srgb, var(--bg1) 90%, transparent);
+      border:1px solid var(--stroke);
+      color:var(--text);
+      box-shadow: var(--shadow2);
+    }
+    .btn.warn{
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      color:white;
+      box-shadow: 0 14px 28px rgba(249,115,22,.18);
+    }
+    .btn.ghost{
+      background: transparent;
+      border:1px dashed var(--stroke);
+      color:var(--text);
+    }
+    .btn.sm{ padding: 10px 12px; border-radius: 14px; min-height: 40px; font-size: 12px; }
+    .btn.wide{ width:100%; }
+
+    .input{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      padding: 12px 12px;
+      border-radius: 18px;
+      border:1px solid var(--stroke);
+      background: var(--bg1);
+      box-shadow: var(--shadow2);
+    }
+    .input i{ color: var(--muted); }
+    .input input{
+      width:100%;
+      border:0;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-size: 14px;
+      font-weight:600;
+    }
+
+    .note{
+      font-size: 12px;
+      color: var(--muted);
+      line-height:1.35;
+      font-weight:600;
+    }
+    .kpi{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:12px;
+    }
+    .pill{
+      background: color-mix(in srgb, var(--bg1) 88%, transparent);
+      border:1px solid var(--stroke);
+      padding:8px 10px;
+      border-radius: 999px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-size: 12px;
+      font-weight:800;
+      color: var(--text);
+    }
+    .pill i{ color: var(--accent); }
+
+    /* Screens */
+    .screen{ display:none; animation: fadeUp .18s ease; }
+    .screen.active{ display:block; }
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(8px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    /* Thumbnail Cards */
+    .thumb-grid{
+      display:grid;
+      gap:12px;
+    }
+    @media(min-width: 720px){
+      .thumb-grid{ grid-template-columns: repeat(2, 1fr); }
+    }
+    @media(min-width: 980px){
+      .thumb-grid{ grid-template-columns: repeat(3, 1fr); }
+    }
+    .thumb-card{
+      border-radius: var(--radius-xl);
+      border:1px solid var(--stroke);
+      background: var(--bg1);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .thumb-card.best{
+      outline: 2px solid color-mix(in srgb, var(--accent) 65%, transparent);
+      box-shadow: 0 18px 40px rgba(109,40,217,.18);
+    }
+    .thumb-top{
+      padding: 12px 14px 10px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .thumb-top .left{
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-width:0;
+    }
+    .thumb-top .left strong{ font-size: 13px; }
+    .thumb-top .left span{ font-size:12px; color:var(--muted); font-weight:700; }
+    .badge{
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      border:1px solid var(--stroke);
+      color:var(--text);
+      background: color-mix(in srgb, var(--bg1) 88%, transparent);
+    }
+    .badge.ok{ color:var(--good); }
+    .badge.bad{ color:var(--bad); }
+    .thumb-img{
+      width:100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, rgba(109,40,217,.10), rgba(34,197,94,.08));
+      display:grid;
+      place-items:center;
+      border-top:1px solid var(--stroke);
+      border-bottom:1px solid var(--stroke);
+      overflow:hidden;
+    }
+    .thumb-img img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+    .thumb-actions{
+      padding: 12px 14px 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .thumb-actions .btn{ flex:1; }
+    .thumb-meta{
+      padding: 0 14px 14px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .meta-left{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .meta-right{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    /* Preview frames */
+    .frames{
+      display:grid;
+      gap:12px;
+    }
+    @media(min-width: 860px){
+      .frames{ grid-template-columns: 1fr 1fr; }
+    }
+    .frame{
+      border-radius: var(--radius-xl);
+      border:1px solid var(--stroke);
+      background: var(--bg1);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .frame .head{
+      padding: 12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background: color-mix(in srgb, var(--bg1) 86%, transparent);
+      border-bottom:1px solid var(--stroke);
+    }
+    .frame .viewport{
+      padding: 14px;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(600px 200px at 20% 0%, rgba(109,40,217,.10), transparent 60%),
+        radial-gradient(600px 200px at 80% 0%, rgba(34,197,94,.08), transparent 60%),
+        var(--bg0);
+    }
+    .device-phone{
+      width: 240px;
+      border-radius: 26px;
+      background: #0b1020;
+      padding: 10px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.26);
+      position:relative;
+    }
+    .device-phone::before{
+      content:"";
+      position:absolute;
+      top: 8px; left: 50%;
+      width: 90px; height: 18px;
+      background: rgba(255,255,255,.10);
+      border-radius: 999px;
+      transform: translateX(-50%);
+    }
+    .phone-screen{
+      background: #0f1630;
+      border-radius: 18px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .yt-card{
+      padding: 10px;
+      color:#e5e7eb;
+      font-family: "Open Sans", sans-serif;
+    }
+    .yt-thumb{
+      width:100%;
+      aspect-ratio: 16/9;
+      border-radius: 14px;
+      overflow:hidden;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .yt-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .yt-lines{ margin-top: 8px; display:grid; gap:6px; }
+    .line{ height: 10px; border-radius: 999px; background: rgba(255,255,255,.10); }
+    .line.s{ width: 58%; }
+    .line.m{ width: 82%; }
+
+    .device-desktop{
+      width: 100%;
+      max-width: 520px;
+      border-radius: 18px;
+      background: #0b1020;
+      padding: 10px;
+      box-shadow: 0 16px 40px rgba(0,0,0,.22);
+    }
+    .desk-topbar{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      padding: 8px 10px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      margin-bottom:10px;
+    }
+    .dot3{ width:10px;height:10px;border-radius:50%; background: rgba(255,255,255,.18); }
+    .desk-body{
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+    }
+    .desk-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:10px;
+      padding: 12px;
+    }
+    .desk-video{
+      border-radius: 14px;
+      overflow:hidden;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      aspect-ratio: 16/9;
+    }
+    .desk-video img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .desk-side{
+      display:grid;
+      gap:10px;
+      align-content:start;
+    }
+    .side-item{
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      padding: 10px;
+      display:grid;
+      gap:8px;
+    }
+    .side-thumb{
+      border-radius: 12px;
+      background: rgba(255,255,255,.06);
+      aspect-ratio: 16/9;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .side-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+    /* Lists */
+    .list{
+      display:grid;
+      gap:10px;
+    }
+    .item{
+      border-radius: var(--radius-xl);
+      border:1px solid var(--stroke);
+      background: var(--bg1);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      justify-content:space-between;
+    }
+    .item .left{
+      display:flex;
+      gap:12px;
+      min-width:0;
+      align-items:flex-start;
+    }
+    .mini{
+      width: 84px;
+      border-radius: 16px;
+      overflow:hidden;
+      aspect-ratio: 16/9;
+      border:1px solid var(--stroke);
+      background: var(--card-grad-4);
+      flex: 0 0 auto;
+    }
+    .mini img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .item .meta{
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+    .item .meta strong{
+      font-size: 13px;
+      font-family:"Montserrat", sans-serif;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      max-width: 56vw;
+    }
+    @media(min-width: 860px){
+      .item .meta strong{ max-width: 520px; }
+    }
+    .item .meta span{ font-size:12px; color:var(--muted); font-weight:700; }
+    .item .right{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+      align-items:center;
+      flex: 0 0 auto;
+    }
+    .tag{
+      padding: 6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--stroke);
+      background: color-mix(in srgb, var(--bg1) 90%, transparent);
+      font-size: 12px;
+      font-weight:900;
+      color: var(--text);
+    }
+    .tag.fav{ color: color-mix(in srgb, var(--accent) 70%, white 0%); }
+
+    /* Bottom Nav */
+    .bottomnav{
+      position:fixed;
+      left:0; right:0;
+      bottom:0;
+      z-index:50;
+      padding: 10px 12px calc(10px + var(--safe-bottom));
+      background: color-mix(in srgb, var(--bg1) 80%, transparent);
+      backdrop-filter: blur(12px);
+      border-top:1px solid var(--stroke);
+      box-shadow: 0 -12px 30px rgba(15,23,42,.10);
+    }
+    [data-theme="dark"] .bottomnav{
+      background: color-mix(in srgb, var(--bg1) 72%, transparent);
+      box-shadow: 0 -16px 36px rgba(0,0,0,.35);
+    }
+    .navwrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap:10px;
+    }
+    .navbtn{
+      border:1px solid var(--stroke);
+      background: var(--bg1);
+      border-radius: 18px;
+      padding: 10px 10px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      box-shadow: var(--shadow2);
+      cursor:pointer;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      position:relative;
+      overflow:hidden;
+    }
+    .navbtn i{ font-size: 16px; color: var(--muted); }
+    .navbtn span{
+      font-size: 11px;
+      font-weight:900;
+      font-family:"Montserrat", sans-serif;
+      color: var(--muted);
+    }
+    .navbtn.active{
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--stroke));
+      box-shadow: 0 16px 30px rgba(109,40,217,.18);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--bg1)), var(--bg1));
+    }
+    .navbtn.active i,
+    .navbtn.active span{ color: var(--accent); }
+
+    /* Toast */
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: calc(96px + var(--safe-bottom));
+      transform: translateX(-50%);
+      background: color-mix(in srgb, var(--bg1) 86%, transparent);
+      border: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+      border-radius: 999px;
+      padding: 10px 12px;
+      display:none;
+      align-items:center;
+      gap:10px;
+      z-index: 99;
+      max-width: min(92vw, 520px);
+      backdrop-filter: blur(10px);
+    }
+    .toast.show{ display:flex; animation: pop .18s ease; }
+    @keyframes pop{
+      from{ opacity:0; transform: translateX(-50%) translateY(8px); }
+      to{ opacity:1; transform: translateX(-50%) translateY(0); }
+    }
+    .toast i{ color: var(--accent); }
+    .toast span{ font-size: 12px; font-weight:800; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    /* Collapsible */
+    details{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius-xl);
+      background: var(--bg1);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    details > summary{
+      list-style:none;
+      cursor:pointer;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+      font-weight:900;
+      font-family:"Montserrat", sans-serif;
+    }
+    details > summary::-webkit-details-marker{ display:none; }
+    details .content{ padding: 0 16px 16px; }
+    .split{
+      display:grid;
+      gap:10px;
+    }
+    @media(min-width:860px){
+      .split{ grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Copy box */
+    .box{
+      border:1px solid var(--stroke);
+      background: color-mix(in srgb, var(--bg1) 90%, transparent);
+      border-radius: var(--radius-xl);
+      padding: 12px;
+    }
+    textarea{
+      width:100%;
+      min-height: 110px;
+      resize:vertical;
+      border:0;
+      outline:none;
+      background:transparent;
+      color:var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    /* Reduce motion */
+    [data-reduce-motion="1"] *{
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* Offline banner */
+    .banner{
+      display:none;
+      border-radius: var(--radius-xl);
+      border:1px solid color-mix(in srgb, var(--warn) 35%, var(--stroke));
+      background: color-mix(in srgb, #f59e0b 12%, var(--bg1));
+      box-shadow: var(--shadow2);
+      padding: 12px 14px;
+      gap:10px;
+      align-items:flex-start;
+      margin-bottom: 14px;
+    }
+    .banner.show{ display:flex; }
+    .banner i{ color: var(--warn); margin-top:2px; }
+    .banner strong{ font-size: 13px; }
+    .banner p{ margin:2px 0 0; font-size:12px; color:var(--muted); font-weight:700; line-height:1.35; }
+
+    /* Tiny helpers */
+    .muted{ color: var(--muted); }
+    .mt8{ margin-top:8px; }
+    .mt12{ margin-top:12px; }
+    .mt14{ margin-top:14px; }
+    .mt16{ margin-top:16px; }
+    .mb0{ margin-bottom:0; }
+    .hide{ display:none !important; }
+    .center{ display:grid; place-items:center; }
+    .divider{
+      height:1px;
+      background: var(--stroke);
+      margin: 12px 0;
+    }
+  </style>
+
+  <script type="application/ld+json" id="jsonld-website">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"YouTube Thumbnail Downloader Pro",
+    "url":"",
+    "potentialAction":{
+      "@type":"SearchAction",
+      "target":"?q={search_term_string}",
+      "query-input":"required name=search_term_string"
+    }
+  }
+  </script>
+
+  <script type="application/ld+json" id="jsonld-faq"></script>
+</head>
+
+<body>
+  <div class="app" id="app">
+    <div class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" role="button" tabindex="0" data-nav="home" aria-label="Go to Home">
+          <div class="logo" aria-hidden="true"><i class="fa-solid fa-play"></i></div>
+          <div class="brand-title">
+            <strong id="t_appname">Thumb Downloader</strong>
+            <span id="t_tagline">MaxRes • HQ • Shorts</span>
+          </div>
+        </div>
+
+        <div class="searchbar" title="Search tools, FAQs, history">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input id="globalSearch" type="search" placeholder="Search: tools, FAQs, history…" autocomplete="off" />
+        </div>
+
+        <div class="actions">
+          <button class="iconbtn" id="btnHelp" title="Help & FAQ" aria-label="Help">
+            <i class="fa-regular fa-circle-question"></i>
+          </button>
+          <button class="iconbtn" id="btnTheme" title="Toggle dark mode" aria-label="Toggle theme">
+            <i class="fa-solid fa-moon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+
+      <div class="banner" id="offlineBanner" role="status" aria-live="polite">
+        <i class="fa-solid fa-wifi" aria-hidden="true"></i>
+        <div>
+          <strong>You're offline</strong>
+          <p>Some features (fetching thumbnails, opening links) need internet. Reconnect and try again.</p>
+        </div>
+      </div>
+
+      <!-- HOME -->
+      <section class="screen active" id="screen-home" data-screen="home">
+        <div class="hero">
+          <h1 id="t_home_title">Download YouTube Thumbnails in One Tap</h1>
+          <p id="t_home_sub">Paste any YouTube link (including Shorts). Get MaxRes / HQ / MQ / SD thumbnails instantly — no login, no tracking by default.</p>
+
+          <div class="row">
+            <button class="btn primary" data-nav="downloader"><i class="fa-solid fa-bolt"></i> <span id="t_home_cta">Open Downloader</span></button>
+            <button class="btn soft" data-nav="history"><i class="fa-solid fa-clock-rotate-left"></i> <span id="t_home_history">View History</span></button>
+            <button class="btn ghost" data-nav="settings"><i class="fa-solid fa-gear"></i> <span id="t_home_settings">Settings</span></button>
+          </div>
+
+          <div class="kpi">
+            <div class="pill"><i class="fa-solid fa-image"></i> <span id="t_pill_sizes">All Sizes</span></div>
+            <div class="pill"><i class="fa-solid fa-mobile-screen-button"></i> <span id="t_pill_preview">Phone + Desktop Preview</span></div>
+            <div class="pill"><i class="fa-solid fa-shield"></i> <span id="t_pill_adsense">AdSense-friendly</span></div>
+          </div>
+        </div>
+
+        <div class="grid cols-2 mt14">
+          <div class="card pad">
+            <div class="card-title">
+              <i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i>
+              <h3 id="t_how_title">How it works</h3>
+            </div>
+            <p class="note mt8 mb0" id="t_how_text">
+              1) Paste a YouTube URL. 2) We extract the Video ID. 3) We generate official thumbnail links from YouTube’s image server and test which sizes are available. 4) Download or copy URL.
+              <br><br>
+              We don’t host or store copyrighted content — we only show public thumbnail URLs and help you access them.
+            </p>
+
+            <div class="divider"></div>
+            <div class="row">
+              <button class="btn soft sm" data-nav="legal"><i class="fa-solid fa-scale-balanced"></i> <span id="t_disclaimer">Disclaimer</span></button>
+              <button class="btn soft sm" data-nav="privacy"><i class="fa-solid fa-user-shield"></i> <span id="t_privacy">Privacy</span></button>
+              <button class="btn soft sm" data-nav="contact"><i class="fa-solid fa-envelope"></i> <span id="t_contact">Contact</span></button>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div class="card-title">
+              <i class="fa-solid fa-fire" style="color:var(--accent)"></i>
+              <h3 id="t_quick_title">Quick tips for better thumbnails</h3>
+            </div>
+            <div class="list mt12" id="homeTips">
+              <div class="box">
+                <div class="note"><i class="fa-solid fa-check"></i> Keep text short (2–5 words). Use strong contrast.</div>
+              </div>
+              <div class="box">
+                <div class="note"><i class="fa-solid fa-check"></i> Use one focal subject (face/object). Avoid clutter.</div>
+              </div>
+              <div class="box">
+                <div class="note"><i class="fa-solid fa-check"></i> Test on mobile first: it’s where most views happen.</div>
+              </div>
+            </div>
+            <div class="divider"></div>
+            <button class="btn primary wide" data-nav="downloader"><i class="fa-solid fa-link"></i> <span id="t_paste_now">Paste a YouTube link now</span></button>
+          </div>
+        </div>
+
+        <div class="grid cols-3 mt14">
+          <div class="card pad" style="background:var(--card-grad-2)">
+            <div class="card-title">
+              <i class="fa-solid fa-clock" style="color:var(--accent)"></i>
+              <h3 id="t_feature_history">History + Favorites</h3>
+            </div>
+            <p class="note mt8 mb0" id="t_feature_history_desc">Your recent fetched thumbnails are saved locally on your device (localStorage). Pin favorites for quick access.</p>
+          </div>
+
+          <div class="card pad" style="background:var(--card-grad-3)">
+            <div class="card-title">
+              <i class="fa-solid fa-eye" style="color:var(--accent)"></i>
+              <h3 id="t_feature_preview">Preview Frames</h3>
+            </div>
+            <p class="note mt8 mb0" id="t_feature_preview_desc">See how the thumbnail looks inside a phone feed and a desktop layout before you decide.</p>
+          </div>
+
+          <div class="card pad" style="background:var(--card-grad-4)">
+            <div class="card-title">
+              <i class="fa-solid fa-chart-simple" style="color:var(--accent)"></i>
+              <h3 id="t_feature_readability">Readability Checker</h3>
+            </div>
+            <p class="note mt8 mb0" id="t_feature_readability_desc">Check contrast/readability with a safe, privacy-friendly helper (no tracking, no uploads stored).</p>
+          </div>
+        </div>
+
+        <details class="mt14">
+          <summary>
+            <span><i class="fa-solid fa-circle-question" style="color:var(--accent)"></i> <span id="t_faq_title">FAQ (Most asked)</span></span>
+            <i class="fa-solid fa-chevron-down"></i>
+          </summary>
+          <div class="content" id="faqContentHome"></div>
+        </details>
+      </section>
+
+      <!-- DOWNLOADER -->
+      <section class="screen" id="screen-downloader" data-screen="downloader">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-link" style="color:var(--accent)"></i>
+            <h2 id="t_dl_title">Thumbnail Downloader</h2>
+          </div>
+
+          <div class="note mt8" id="t_dl_note">Paste a YouTube URL (watch, youtu.be, shorts, embed). We’ll detect the best available thumbnail automatically.</div>
+
+          <div class="input mt12">
+            <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+            <input id="ytUrl" type="url" placeholder="Paste YouTube video/shorts link…" autocomplete="off" />
+            <button class="btn primary sm" id="btnFetch"><i class="fa-solid fa-magnifying-glass"></i> <span id="t_fetch">Fetch</span></button>
+          </div>
+
+          <div class="row mt12">
+            <button class="btn soft sm" id="btnPaste"><i class="fa-solid fa-paste"></i> <span id="t_paste">Paste</span></button>
+            <button class="btn soft sm" id="btnClear"><i class="fa-solid fa-xmark"></i> <span id="t_clear">Clear</span></button>
+            <button class="btn soft sm" id="btnExample"><i class="fa-solid fa-wand-magic-sparkles"></i> <span id="t_example">Example</span></button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div id="resultArea" class="hide">
+            <div class="grid cols-2">
+              <div class="card pad" style="box-shadow:none; border:1px dashed var(--stroke); background: color-mix(in srgb, var(--bg1) 92%, transparent);">
+                <div class="card-title">
+                  <i class="fa-solid fa-id-badge" style="color:var(--accent)"></i>
+                  <h3 id="t_video_info">Video Info</h3>
+                </div>
+                <div class="mt12">
+                  <div class="pill"><i class="fa-solid fa-hashtag"></i> <span id="videoIdText">—</span></div>
+                  <div class="pill"><i class="fa-solid fa-star"></i> <span id="bestSizeText">—</span></div>
+                  <div class="pill"><i class="fa-solid fa-calendar"></i> <span id="fetchedAtText">—</span></div>
+                </div>
+                <p class="note mt12" id="t_info_hint">
+                  Note: This tool does not use YouTube API. It builds public thumbnail URLs from the Video ID and checks availability.
+                </p>
+              </div>
+
+              <div class="card pad" style="box-shadow:none; border:1px dashed var(--stroke); background: color-mix(in srgb, var(--bg1) 92%, transparent);">
+                <div class="card-title">
+                  <i class="fa-solid fa-shield" style="color:var(--accent)"></i>
+                  <h3 id="t_safe_actions">Safe Actions</h3>
+                </div>
+                <div class="row mt12">
+                  <button class="btn primary" id="btnBestDownload"><i class="fa-solid fa-download"></i> <span id="t_download_best">Download Best</span></button>
+                  <button class="btn soft" id="btnBestCopy"><i class="fa-solid fa-copy"></i> <span id="t_copy_best">Copy Best URL</span></button>
+                </div>
+                <div class="row mt12">
+                  <button class="btn soft" id="btnBestOpen"><i class="fa-solid fa-arrow-up-right-from-square"></i> <span id="t_open_best">Open Best</span></button>
+                  <button class="btn soft" id="btnPin"><i class="fa-regular fa-bookmark"></i> <span id="t_pin">Pin Favorite</span></button>
+                </div>
+                <p class="note mt12" id="t_download_note">
+                  Download behavior depends on your browser. If download is blocked for cross-origin images, we will open the image in a new tab so you can save it manually.
+                </p>
+              </div>
+            </div>
+
+            <div class="mt14">
+              <div class="card-head">
+                <div class="card-title">
+                  <i class="fa-solid fa-images" style="color:var(--accent)"></i>
+                  <h3 id="t_all_sizes">All Thumbnail Sizes</h3>
+                </div>
+                <span class="chip" id="availChip">Checking…</span>
+              </div>
+
+              <div class="thumb-grid mt12" id="thumbGrid"></div>
+            </div>
+
+            <div class="grid cols-2 mt14">
+              <div class="card pad">
+                <div class="card-title">
+                  <i class="fa-solid fa-eye" style="color:var(--accent)"></i>
+                  <h3 id="t_preview_title">Preview Frames</h3>
+                </div>
+                <p class="note mt8 mb0" id="t_preview_note">Pick any available size (Best is highlighted). Preview on phone and desktop.</p>
+                <div class="frames mt12" id="framesArea">
+                  <div class="frame">
+                    <div class="head">
+                      <strong>Phone</strong>
+                      <span class="chip" id="framePhoneLabel">Feed</span>
+                    </div>
+                    <div class="viewport">
+                      <div class="device-phone">
+                        <div class="phone-screen">
+                          <div class="yt-card">
+                            <div class="yt-thumb"><img id="phoneImg" alt="Phone preview thumbnail" /></div>
+                            <div class="yt-lines">
+                              <div class="line m"></div>
+                              <div class="line s"></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="frame">
+                    <div class="head">
+                      <strong>Desktop</strong>
+                      <span class="chip" id="frameDeskLabel">Watch</span>
+                    </div>
+                    <div class="viewport">
+                      <div class="device-desktop">
+                        <div class="desk-topbar">
+                          <div class="dot3"></div><div class="dot3"></div><div class="dot3"></div>
+                          <div class="line m" style="height:10px; background: rgba(255,255,255,.10); margin-left:10px; flex:1;"></div>
+                        </div>
+                        <div class="desk-body">
+                          <div class="desk-grid">
+                            <div class="desk-video"><img id="deskImg" alt="Desktop preview thumbnail" /></div>
+                            <div class="desk-side">
+                              <div class="side-item">
+                                <div class="side-thumb"><img id="sideImg1" alt="Side preview thumbnail 1" /></div>
+                                <div class="line m"></div>
+                                <div class="line s"></div>
+                              </div>
+                              <div class="side-item">
+                                <div class="side-thumb"><img id="sideImg2" alt="Side preview thumbnail 2" /></div>
+                                <div class="line m"></div>
+                                <div class="line s"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card pad">
+                <div class="card-title">
+                  <i class="fa-solid fa-chart-simple" style="color:var(--accent)"></i>
+                  <h3 id="t_read_title">Readability & Contrast Checker</h3>
+                </div>
+                <p class="note mt8" id="t_read_note">
+                  Quick helper: either (A) try auto-check (may be blocked by CORS), or (B) use the manual color contrast tool for reliable results.
+                </p>
+
+                <details class="mt12" open>
+                  <summary>
+                    <span><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--accent)"></i> Auto-check (optional)</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </summary>
+                  <div class="content">
+                    <div class="note">Auto-check attempts to sample the thumbnail pixels. If the browser blocks cross-origin pixels, we’ll show a message and you can use the manual tool below.</div>
+                    <div class="row mt12">
+                      <button class="btn primary sm" id="btnAutoCheck"><i class="fa-solid fa-microscope"></i> Run Auto-check</button>
+                      <label class="btn soft sm" for="fileThumb"><i class="fa-solid fa-upload"></i> Upload Image</label>
+                      <input id="fileThumb" type="file" accept="image/*" class="hide" />
+                    </div>
+                    <div class="box mt12">
+                      <div class="note" id="autoCheckResult">Auto-check result will appear here.</div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="mt12">
+                  <summary>
+                    <span><i class="fa-solid fa-sliders" style="color:var(--accent)"></i> Manual Contrast Tool (recommended)</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </summary>
+                  <div class="content">
+                    <div class="split mt12">
+                      <div class="box">
+                        <div class="note"><strong>Text color</strong></div>
+                        <div class="row mt8">
+                          <input type="color" id="textColor" value="#ffffff" style="width:52px;height:44px;border:0;background:transparent" />
+                          <div class="input" style="flex:1">
+                            <i class="fa-solid fa-pen"></i>
+                            <input id="textHex" value="#ffffff" maxlength="7" />
+                          </div>
+                        </div>
+                      </div>
+                      <div class="box">
+                        <div class="note"><strong>Background color</strong></div>
+                        <div class="row mt8">
+                          <input type="color" id="bgColor" value="#000000" style="width:52px;height:44px;border:0;background:transparent" />
+                          <div class="input" style="flex:1">
+                            <i class="fa-solid fa-fill-drip"></i>
+                            <input id="bgHex" value="#000000" maxlength="7" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="box mt12" id="contrastBox" style="display:grid;gap:10px;">
+                      <div class="row" style="justify-content:space-between;align-items:center;">
+                        <strong>Contrast Ratio</strong>
+                        <span class="badge" id="contrastBadge">—</span>
+                      </div>
+                      <div class="note" id="contrastNote">Pick colors to calculate WCAG-like contrast ratio. Higher is better.</div>
+                      <div class="row">
+                        <button class="btn primary sm" id="btnContrast"><i class="fa-solid fa-calculator"></i> Calculate</button>
+                        <button class="btn soft sm" id="btnSwap"><i class="fa-solid fa-right-left"></i> Swap</button>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+                <details class="mt12">
+                  <summary>
+                    <span><i class="fa-solid fa-lightbulb" style="color:var(--accent)"></i> Safe Title Hook Ideas</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </summary>
+                  <div class="content">
+                    <div class="input mt12">
+                      <i class="fa-solid fa-tag"></i>
+                      <input id="topicHooks" placeholder="Enter a topic keyword (e.g., 'budget phone')" />
+                      <button class="btn primary sm" id="btnHooks"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+                    </div>
+                    <div class="box mt12">
+                      <textarea id="hooksOut" readonly placeholder="Hooks will appear here…"></textarea>
+                      <div class="row">
+                        <button class="btn soft sm" data-copy="#hooksOut"><i class="fa-solid fa-copy"></i> Copy</button>
+                        <button class="btn soft sm" data-clear="#hooksOut"><i class="fa-solid fa-broom"></i> Clear</button>
+                      </div>
+                    </div>
+                    <p class="note mt8 mb0">These are neutral, AdSense-safe templates. Avoid misleading claims.</p>
+                  </div>
+                </details>
+
+                <details class="mt12">
+                  <summary>
+                    <span><i class="fa-solid fa-hashtag" style="color:var(--accent)"></i> Safe Hashtag Suggestions</span>
+                    <i class="fa-solid fa-chevron-down"></i>
+                  </summary>
+                  <div class="content">
+                    <div class="input mt12">
+                      <i class="fa-solid fa-hashtag"></i>
+                      <input id="topicTags" placeholder="Enter a topic (e.g., 'travel vlog')" />
+                      <button class="btn primary sm" id="btnTags"><i class="fa-solid fa-wand-magic-sparkles"></i> Generate</button>
+                    </div>
+                    <div class="box mt12">
+                      <textarea id="tagsOut" readonly placeholder="Hashtags will appear here…"></textarea>
+                      <div class="row">
+                        <button class="btn soft sm" data-copy="#tagsOut"><i class="fa-solid fa-copy"></i> Copy</button>
+                        <button class="btn soft sm" data-clear="#tagsOut"><i class="fa-solid fa-broom"></i> Clear</button>
+                      </div>
+                    </div>
+                  </div>
+                </details>
+
+              </div>
+            </div>
+
+          </div>
+
+          <div id="emptyState" class="mt12">
+            <div class="box">
+              <div class="note">
+                <strong>Tip:</strong> If MaxRes is not available, it usually means the uploader didn’t provide that size. This tool will automatically highlight the best available one.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORY -->
+      <section class="screen" id="screen-history" data-screen="history">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-clock-rotate-left" style="color:var(--accent)"></i>
+            <h2 id="t_hist_title">History & Favorites</h2>
+          </div>
+          <p class="note mt8" id="t_hist_note">Saved locally on your device. Use search to filter. Pin favorites for quick access.</p>
+
+          <div class="row mt12">
+            <div class="input" style="flex:1;">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="historySearch" placeholder="Search by Video ID or size…" />
+            </div>
+            <button class="btn warn sm" id="btnClearHistory"><i class="fa-solid fa-trash"></i> <span id="t_clear_history">Clear</span></button>
+          </div>
+
+          <div class="grid cols-2 mt14">
+            <div>
+              <div class="card-head">
+                <div class="card-title">
+                  <i class="fa-solid fa-clock" style="color:var(--accent)"></i>
+                  <h3 id="t_recent">Recent</h3>
+                </div>
+                <span class="chip" id="recentCount">0</span>
+              </div>
+              <div class="list mt12" id="recentList"></div>
+            </div>
+
+            <div>
+              <div class="card-head">
+                <div class="card-title">
+                  <i class="fa-solid fa-bookmark" style="color:var(--accent)"></i>
+                  <h3 id="t_favs">Favorites</h3>
+                </div>
+                <span class="chip" id="favCount">0</span>
+              </div>
+              <div class="list mt12" id="favList"></div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="note">
+            <i class="fa-solid fa-shield"></i>
+            Privacy note: history is stored in your browser storage only. No external database, no tracking by default.
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="screen" id="screen-settings" data-screen="settings">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-gear" style="color:var(--accent)"></i>
+            <h2 id="t_set_title">Settings</h2>
+          </div>
+
+          <div class="grid cols-2 mt14">
+            <div class="card pad" style="box-shadow:none; background: var(--card-grad-2);">
+              <div class="card-title">
+                <i class="fa-solid fa-moon" style="color:var(--accent)"></i>
+                <h3 id="t_set_theme">Theme</h3>
+              </div>
+              <p class="note mt8 mb0" id="t_set_theme_note">Toggle dark mode. Your choice is saved.</p>
+              <div class="row mt12">
+                <button class="btn primary" id="toggleThemeBtn"><i class="fa-solid fa-circle-half-stroke"></i> Toggle</button>
+              </div>
+            </div>
+
+            <div class="card pad" style="box-shadow:none; background: var(--card-grad-1);">
+              <div class="card-title">
+                <i class="fa-solid fa-palette" style="color:var(--accent)"></i>
+                <h3 id="t_set_accent">Accent Color</h3>
+              </div>
+              <p class="note mt8 mb0" id="t_set_accent_note">Choose a vibrant accent. Saved locally.</p>
+              <div class="row mt12">
+                <button class="btn soft sm" data-accent="purple"><i class="fa-solid fa-droplet"></i> Purple</button>
+                <button class="btn soft sm" data-accent="blue"><i class="fa-solid fa-droplet"></i> Blue</button>
+                <button class="btn soft sm" data-accent="green"><i class="fa-solid fa-droplet"></i> Green</button>
+                <button class="btn soft sm" data-accent="pink"><i class="fa-solid fa-droplet"></i> Pink</button>
+                <button class="btn soft sm" data-accent="orange"><i class="fa-solid fa-droplet"></i> Orange</button>
+              </div>
+            </div>
+
+            <div class="card pad" style="box-shadow:none; background: var(--card-grad-4);">
+              <div class="card-title">
+                <i class="fa-solid fa-universal-access" style="color:var(--accent)"></i>
+                <h3 id="t_set_access">Accessibility</h3>
+              </div>
+              <p class="note mt8 mb0" id="t_set_access_note">Reduce motion for smoother experience on low-end devices.</p>
+              <div class="row mt12">
+                <button class="btn primary" id="toggleMotionBtn"><i class="fa-solid fa-person-walking"></i> Toggle Reduced Motion</button>
+              </div>
+            </div>
+
+            <div class="card pad" style="box-shadow:none; background: var(--card-grad-3);">
+              <div class="card-title">
+                <i class="fa-solid fa-language" style="color:var(--accent)"></i>
+                <h3 id="t_set_lang">Language</h3>
+              </div>
+              <p class="note mt8 mb0" id="t_set_lang_note">UI labels only. Saved locally.</p>
+              <div class="row mt12">
+                <button class="btn soft sm" data-lang="en"><i class="fa-solid fa-globe"></i> English</button>
+                <button class="btn soft sm" data-lang="hi"><i class="fa-solid fa-globe"></i> हिन्दी</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid cols-2">
+            <div class="card pad">
+              <div class="card-title">
+                <i class="fa-solid fa-file-shield" style="color:var(--accent)"></i>
+                <h3 id="t_set_privacy">Privacy-friendly</h3>
+              </div>
+              <p class="note mt8 mb0">
+                We don’t upload images, store files, or require accounts. Your history/favorites are kept in your browser (localStorage).
+                If you add ads, keep the content original and include Privacy/Terms/Disclaimer for AdSense compliance.
+              </p>
+            </div>
+
+            <div class="card pad">
+              <div class="card-title">
+                <i class="fa-solid fa-screwdriver-wrench" style="color:var(--accent)"></i>
+                <h3 id="t_set_dev">Developer Notes</h3>
+              </div>
+              <p class="note mt8 mb0">
+                This single-file app is compatible with GitHub Pages, InfinityFree, Blogger, HopWeb, and Sketchware WebView.
+                No external JS libraries are used.
+              </p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <div class="row">
+            <button class="btn soft sm" data-nav="about"><i class="fa-solid fa-circle-info"></i> About</button>
+            <button class="btn soft sm" data-nav="privacy"><i class="fa-solid fa-user-shield"></i> Privacy</button>
+            <button class="btn soft sm" data-nav="terms"><i class="fa-solid fa-file-contract"></i> Terms</button>
+            <button class="btn soft sm" data-nav="legal"><i class="fa-solid fa-scale-balanced"></i> Disclaimer</button>
+            <button class="btn soft sm" data-nav="contact"><i class="fa-solid fa-envelope"></i> Contact</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- LEGAL / ABOUT / PRIVACY / TERMS / CONTACT (Internal SPA pages) -->
+      <section class="screen" id="screen-about" data-screen="about">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-circle-info" style="color:var(--accent)"></i>
+            <h2>About</h2>
+          </div>
+          <p class="note mt12">
+            This tool helps you access publicly available YouTube thumbnail images by generating official thumbnail URLs from a Video ID.
+            It does not host, modify, or store copyrighted content. Use responsibly and respect the original creator’s rights.
+          </p>
+          <div class="divider"></div>
+          <button class="btn primary" data-nav="downloader"><i class="fa-solid fa-bolt"></i> Go to Downloader</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-privacy" data-screen="privacy">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-user-shield" style="color:var(--accent)"></i>
+            <h2>Privacy Policy</h2>
+          </div>
+          <p class="note mt12">
+            <strong>Data we store:</strong> only your history, favorites, and settings inside your browser (localStorage).<br><br>
+            <strong>Data we don’t store:</strong> we do not collect personal data, we do not upload files, and we do not require sign-in.<br><br>
+            If you add analytics/ads later, update this page accordingly.
+          </p>
+          <div class="divider"></div>
+          <button class="btn soft" data-nav="settings"><i class="fa-solid fa-gear"></i> Back to Settings</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-terms" data-screen="terms">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-file-contract" style="color:var(--accent)"></i>
+            <h2>Terms & Conditions</h2>
+          </div>
+          <p class="note mt12">
+            By using this tool, you agree to use it lawfully and respect content ownership. We provide links to publicly accessible thumbnail images.
+            Availability may change. We provide the service “as is” without warranties.
+          </p>
+          <div class="divider"></div>
+          <button class="btn soft" data-nav="home"><i class="fa-solid fa-house"></i> Back to Home</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-legal" data-screen="legal">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-scale-balanced" style="color:var(--accent)"></i>
+            <h2>Disclaimer</h2>
+          </div>
+          <p class="note mt12">
+            This tool is intended for educational and convenience purposes. Thumbnails are owned by their respective creators or YouTube.
+            Please obtain permission if you plan to reuse thumbnails in ways that require rights. We do not host or distribute content; we only generate publicly accessible URLs.
+          </p>
+          <div class="divider"></div>
+          <button class="btn soft" data-nav="downloader"><i class="fa-solid fa-bolt"></i> Back to Downloader</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-contact" data-screen="contact">
+        <div class="card pad">
+          <div class="card-title">
+            <i class="fa-solid fa-envelope" style="color:var(--accent)"></i>
+            <h2>Contact</h2>
+          </div>
+          <p class="note mt12">
+            This is a single-file demo-friendly contact form. For a real hosted form, you can use a mailto link or connect a backend later.
+          </p>
+
+          <div class="grid cols-2 mt14">
+            <div class="box">
+              <div class="note"><strong>Your message</strong></div>
+              <div class="input mt8"><i class="fa-solid fa-user"></i><input id="cName" placeholder="Name" /></div>
+              <div class="input mt8"><i class="fa-solid fa-at"></i><input id="cEmail" placeholder="Email" /></div>
+              <div class="box mt8"><textarea id="cMsg" placeholder="Write your message…"></textarea></div>
+              <div class="row mt8">
+                <button class="btn primary" id="btnMailto"><i class="fa-solid fa-paper-plane"></i> Send via Email</button>
+                <button class="btn soft" id="btnContactClear"><i class="fa-solid fa-broom"></i> Clear</button>
+              </div>
+            </div>
+
+            <div class="box">
+              <div class="note"><strong>Useful links</strong></div>
+              <div class="row mt12">
+                <button class="btn soft sm" data-nav="privacy"><i class="fa-solid fa-user-shield"></i> Privacy</button>
+                <button class="btn soft sm" data-nav="terms"><i class="fa-solid fa-file-contract"></i> Terms</button>
+                <button class="btn soft sm" data-nav="legal"><i class="fa-solid fa-scale-balanced"></i> Disclaimer</button>
+              </div>
+              <div class="divider"></div>
+              <p class="note mb0">
+                Tip: For AdSense approval, keep original content, add proper navigation to policy pages, and avoid copyrighted downloads hosting.
+              </p>
+            </div>
+          </div>
+
+          <div class="divider"></div>
+          <button class="btn soft" data-nav="home"><i class="fa-solid fa-house"></i> Back to Home</button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottomnav" aria-label="Bottom navigation">
+    <div class="navwrap">
+      <button class="navbtn active" data-nav="home" aria-label="Home">
+        <i class="fa-solid fa-house"></i><span id="t_nav_home">Home</span>
+      </button>
+      <button class="navbtn" data-nav="downloader" aria-label="Downloader">
+        <i class="fa-solid fa-download"></i><span id="t_nav_dl">Downloader</span>
+      </button>
+      <button class="navbtn" data-nav="history" aria-label="History">
+        <i class="fa-solid fa-clock-rotate-left"></i><span id="t_nav_hist">History</span>
+      </button>
+      <button class="navbtn" data-nav="settings" aria-label="Settings">
+        <i class="fa-solid fa-gear"></i><span id="t_nav_set">Settings</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+    <span id="toastText">Done</span>
+  </div>
+
+  <script>
+    /***********************
+     * Utilities
+     ***********************/
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    const STORAGE_KEYS = {
+      theme: "ytthumb_theme",
+      accent: "ytthumb_accent",
+      reduceMotion: "ytthumb_reduce_motion",
+      lang: "ytthumb_lang",
+      history: "ytthumb_history_v1",
+      favorites: "ytthumb_favorites_v1"
+    };
+
+    function nowISO(){
+      const d = new Date();
+      return d.toISOString();
+    }
+
+    function formatLocal(iso){
+      try{
+        const d = new Date(iso);
+        return d.toLocaleString(undefined, {year:"numeric", month:"short", day:"2-digit", hour:"2-digit", minute:"2-digit"});
+      }catch{ return iso; }
+    }
+
+    function safeJsonParse(str, fallback){
+      try{ return JSON.parse(str); }catch{ return fallback; }
+    }
+
+    function clamp(n, a, b){ return Math.min(b, Math.max(a, n)); }
+
+    function showToast(msg, iconClass="fa-circle-check"){
+      const toast = $("#toast");
+      const icon = $("#toast i");
+      const text = $("#toastText");
+      icon.className = "fa-solid " + iconClass;
+      text.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(()=>toast.classList.remove("show"), 2200);
+    }
+
+    function isOnline(){
+      return navigator.onLine !== false;
+    }
+
+    function setBanner(){
+      $("#offlineBanner").classList.toggle("show", !isOnline());
+    }
+
+    /***********************
+     * i18n (UI labels only)
+     ***********************/
+    const I18N = {
+      en: {
+        appname: "Thumb Downloader",
+        tagline: "MaxRes • HQ • Shorts",
+        home_title: "Download YouTube Thumbnails in One Tap",
+        home_sub: "Paste any YouTube link (including Shorts). Get MaxRes / HQ / MQ / SD thumbnails instantly — no login, no tracking by default.",
+        home_cta: "Open Downloader",
+        home_history: "View History",
+        home_settings: "Settings",
+        pill_sizes: "All Sizes",
+        pill_preview: "Phone + Desktop Preview",
+        pill_adsense: "AdSense-friendly",
+        how_title: "How it works",
+        quick_title: "Quick tips for better thumbnails",
+        paste_now: "Paste a YouTube link now",
+        disclaimer: "Disclaimer",
+        privacy: "Privacy",
+        contact: "Contact",
+        faq_title: "FAQ (Most asked)",
+        dl_title: "Thumbnail Downloader",
+        dl_note: "Paste a YouTube URL (watch, youtu.be, shorts, embed). We’ll detect the best available thumbnail automatically.",
+        fetch: "Fetch",
+        paste: "Paste",
+        clear: "Clear",
+        example: "Example",
+        video_info: "Video Info",
+        safe_actions: "Safe Actions",
+        download_best: "Download Best",
+        copy_best: "Copy Best URL",
+        open_best: "Open Best",
+        pin: "Pin Favorite",
+        all_sizes: "All Thumbnail Sizes",
+        hist_title: "History & Favorites",
+        hist_note: "Saved locally on your device. Use search to filter. Pin favorites for quick access.",
+        clear_history: "Clear",
+        recent: "Recent",
+        favs: "Favorites",
+        set_title: "Settings",
+        set_theme: "Theme",
+        set_theme_note: "Toggle dark mode. Your choice is saved.",
+        set_accent: "Accent Color",
+        set_accent_note: "Choose a vibrant accent. Saved locally.",
+        set_access: "Accessibility",
+        set_access_note: "Reduce motion for smoother experience on low-end devices.",
+        set_lang: "Language",
+        set_lang_note: "UI labels only. Saved locally.",
+        nav_home: "Home",
+        nav_dl: "Downloader",
+        nav_hist: "History",
+        nav_set: "Settings"
+      },
+      hi: {
+        appname: "थंब डाउनलोडर",
+        tagline: "MaxRes • HQ • Shorts",
+        home_title: "YouTube Thumbnails 1 Tap में डाउनलोड करें",
+        home_sub: "कोई भी YouTube लिंक (Shorts सहित) पेस्ट करें। MaxRes / HQ / MQ / SD thumbnails तुरंत — बिना login, डिफ़ॉल्ट रूप से बिना tracking.",
+        home_cta: "Downloader खोलें",
+        home_history: "History देखें",
+        home_settings: "Settings",
+        pill_sizes: "सभी Sizes",
+        pill_preview: "Phone + Desktop Preview",
+        pill_adsense: "AdSense-friendly",
+        how_title: "कैसे काम करता है",
+        quick_title: "Better Thumbnail Tips",
+        paste_now: "अब YouTube लिंक पेस्ट करें",
+        disclaimer: "Disclaimer",
+        privacy: "Privacy",
+        contact: "Contact",
+        faq_title: "FAQ (Most asked)",
+        dl_title: "Thumbnail Downloader",
+        dl_note: "YouTube URL (watch, youtu.be, shorts, embed) पेस्ट करें। Best available thumbnail auto highlight होगा।",
+        fetch: "Fetch",
+        paste: "Paste",
+        clear: "Clear",
+        example: "Example",
+        video_info: "Video Info",
+        safe_actions: "Safe Actions",
+        download_best: "Best Download",
+        copy_best: "Best URL Copy",
+        open_best: "Best Open",
+        pin: "Favorite Pin",
+        all_sizes: "All Thumbnail Sizes",
+        hist_title: "History & Favorites",
+        hist_note: "आपके device में locally save होता है। Search से filter करें। Favorites pin करें।",
+        clear_history: "Clear",
+        recent: "Recent",
+        favs: "Favorites",
+        set_title: "Settings",
+        set_theme: "Theme",
+        set_theme_note: "Dark mode toggle करें। Save रहेगा।",
+        set_accent: "Accent Color",
+        set_accent_note: "Accent choose करें। Save रहेगा।",
+        set_access: "Accessibility",
+        set_access_note: "Low-end devices के लिए motion कम करें।",
+        set_lang: "Language",
+        set_lang_note: "सिर्फ UI labels। Save रहेगा।",
+        nav_home: "Home",
+        nav_dl: "Downloader",
+        nav_hist: "History",
+        nav_set: "Settings"
+      }
+    };
+
+    function applyLang(lang){
+      const t = I18N[lang] || I18N.en;
+      const map = {
+        "#t_appname": t.appname,
+        "#t_tagline": t.tagline,
+        "#t_home_title": t.home_title,
+        "#t_home_sub": t.home_sub,
+        "#t_home_cta": t.home_cta,
+        "#t_home_history": t.home_history,
+        "#t_home_settings": t.home_settings,
+        "#t_pill_sizes": t.pill_sizes,
+        "#t_pill_preview": t.pill_preview,
+        "#t_pill_adsense": t.pill_adsense,
+        "#t_how_title": t.how_title,
+        "#t_quick_title": t.quick_title,
+        "#t_paste_now": t.paste_now,
+        "#t_disclaimer": t.disclaimer,
+        "#t_privacy": t.privacy,
+        "#t_contact": t.contact,
+        "#t_faq_title": t.faq_title,
+        "#t_dl_title": t.dl_title,
+        "#t_dl_note": t.dl_note,
+        "#t_fetch": t.fetch,
+        "#t_paste": t.paste,
+        "#t_clear": t.clear,
+        "#t_example": t.example,
+        "#t_video_info": t.video_info,
+        "#t_safe_actions": t.safe_actions,
+        "#t_download_best": t.download_best,
+        "#t_copy_best": t.copy_best,
+        "#t_open_best": t.open_best,
+        "#t_pin": t.pin,
+        "#t_all_sizes": t.all_sizes,
+        "#t_hist_title": t.hist_title,
+        "#t_hist_note": t.hist_note,
+        "#t_clear_history": t.clear_history,
+        "#t_recent": t.recent,
+        "#t_favs": t.favs,
+        "#t_set_title": t.set_title,
+        "#t_set_theme": t.set_theme,
+        "#t_set_theme_note": t.set_theme_note,
+        "#t_set_accent": t.set_accent,
+        "#t_set_accent_note": t.set_accent_note,
+        "#t_set_access": t.set_access,
+        "#t_set_access_note": t.set_access_note,
+        "#t_set_lang": t.set_lang,
+        "#t_set_lang_note": t.set_lang_note,
+        "#t_nav_home": t.nav_home,
+        "#t_nav_dl": t.nav_dl,
+        "#t_nav_hist": t.nav_hist,
+        "#t_nav_set": t.nav_set
+      };
+      Object.keys(map).forEach(sel=>{
+        const el = $(sel);
+        if(el) el.textContent = map[sel];
+      });
+      localStorage.setItem(STORAGE_KEYS.lang, lang);
+    }
+
+    /***********************
+     * SPA Navigation
+     ***********************/
+    function showScreen(name){
+      $$(".screen").forEach(s => s.classList.toggle("active", s.dataset.screen === name));
+      $$(".navbtn").forEach(b => b.classList.toggle("active", b.dataset.nav === name));
+      // also allow internal pages
+      if(!["home","downloader","history","settings","about","privacy","terms","legal","contact"].includes(name)){
+        name="home";
+        $$("#screen-home").forEach(s=>s.classList.add("active"));
+      }
+      // update hash (lightweight)
+      if(location.hash.replace("#","") !== name){
+        history.replaceState(null, "", "#" + name);
+      }
+      window.scrollTo({top:0, behavior: (document.documentElement.dataset.reduceMotion==="1" ? "auto" : "smooth")});
+    }
+
+    function initHash(){
+      const h = location.hash.replace("#","").trim();
+      if(h) showScreen(h);
+    }
+
+    /***********************
+     * YouTube URL Parsing
+     ***********************/
+    function parseYouTubeUrl(input){
+      const raw = (input || "").trim();
+      if(!raw) return { ok:false, error:"EMPTY" };
+
+      // Accept if user pastes only ID (11 chars typical)
+      const idOnly = raw.match(/^[a-zA-Z0-9_-]{11}$/);
+      if(idOnly) return { ok:true, id: raw };
+
+      let url;
+      try{
+        url = new URL(raw);
+      }catch{
+        // try adding https
+        try{ url = new URL("https://" + raw); }
+        catch{ return { ok:false, error:"INVALID_URL" }; }
+      }
+
+      const host = url.hostname.replace(/^www\./,"").toLowerCase();
+
+      // youtu.be/<id>
+      if(host === "youtu.be"){
+        const parts = url.pathname.split("/").filter(Boolean);
+        const id = parts[0];
+        if(id && /^[a-zA-Z0-9_-]{11}$/.test(id)) return { ok:true, id };
+      }
+
+      // youtube.com/watch?v=<id>
+      if(host.endsWith("youtube.com")){
+        // shorts: /shorts/<id>
+        const mShorts = url.pathname.match(/\/shorts\/([a-zA-Z0-9_-]{11})/);
+        if(mShorts) return { ok:true, id: mShorts[1] };
+
+        // embed: /embed/<id>
+        const mEmbed = url.pathname.match(/\/embed\/([a-zA-Z0-9_-]{11})/);
+        if(mEmbed) return { ok:true, id: mEmbed[1] };
+
+        // live: /live/<id>
+        const mLive = url.pathname.match(/\/live\/([a-zA-Z0-9_-]{11})/);
+        if(mLive) return { ok:true, id: mLive[1] };
+
+        const v = url.searchParams.get("v");
+        if(v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return { ok:true, id: v };
+
+        // sometimes share links have "si" only; try extracting from path if /watch/<id> (rare)
+        const parts = url.pathname.split("/").filter(Boolean);
+        for(const p of parts){
+          if(/^[a-zA-Z0-9_-]{11}$/.test(p)) return { ok:true, id: p };
+        }
+      }
+
+      // last resort: search for 11-char token
+      const token = raw.match(/([a-zA-Z0-9_-]{11})/);
+      if(token) return { ok:true, id: token[1] };
+
+      return { ok:false, error:"NO_VIDEO_ID" };
+    }
+
+    function buildThumbUrls(id){
+      const base = `https://img.youtube.com/vi/${id}/`;
+      // Most common sizes
+      const sizes = [
+        { key:"maxresdefault", label:"MaxRes", hint:"Best quality (if available)" },
+        { key:"sddefault", label:"SD", hint:"Standard definition" },
+        { key:"hqdefault", label:"HQ", hint:"High quality" },
+        { key:"mqdefault", label:"MQ", hint:"Medium quality" },
+        { key:"default", label:"Default", hint:"Small size" }
+      ];
+      return sizes.map(s => ({
+        ...s,
+        url: base + s.key + ".jpg"
+      }));
+    }
+
+    function testImage(url, timeoutMs=6000){
+      return new Promise((resolve)=>{
+        const img = new Image();
+        let done = false;
+        const t = setTimeout(()=>{
+          if(done) return;
+          done = true;
+          try{ img.src = ""; }catch{}
+          resolve({ ok:false, reason:"timeout" });
+        }, timeoutMs);
+
+        img.onload = ()=>{
+          if(done) return;
+          done = true;
+          clearTimeout(t);
+          resolve({ ok:true, w: img.naturalWidth || 0, h: img.naturalHeight || 0 });
+        };
+        img.onerror = ()=>{
+          if(done) return;
+          done = true;
+          clearTimeout(t);
+          resolve({ ok:false, reason:"error" });
+        };
+        // avoid cache weirdness
+        img.referrerPolicy = "no-referrer";
+        img.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+      });
+    }
+
+    /***********************
+     * History + Favorites
+     ***********************/
+    function loadHistory(){
+      return safeJsonParse(localStorage.getItem(STORAGE_KEYS.history), []);
+    }
+    function saveHistory(list){
+      localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(list.slice(0, 50)));
+    }
+    function loadFavorites(){
+      return safeJsonParse(localStorage.getItem(STORAGE_KEYS.favorites), []);
+    }
+    function saveFavorites(list){
+      localStorage.setItem(STORAGE_KEYS.favorites, JSON.stringify(list.slice(0, 50)));
+    }
+
+    function addToHistory(entry){
+      const list = loadHistory();
+      const next = [entry, ...list.filter(x => x.id !== entry.id)];
+      saveHistory(next);
+      renderHistory();
+    }
+
+    function isFav(id){
+      return loadFavorites().some(x => x.id === id);
+    }
+
+    function toggleFavorite(entry){
+      const favs = loadFavorites();
+      const exists = favs.some(x => x.id === entry.id);
+      let next;
+      if(exists){
+        next = favs.filter(x => x.id !== entry.id);
+        showToast("Removed from favorites", "fa-bookmark");
+      }else{
+        next = [entry, ...favs];
+        showToast("Pinned to favorites", "fa-bookmark");
+      }
+      saveFavorites(next);
+      renderHistory();
+      updatePinButton(entry.id);
+    }
+
+    function updatePinButton(id){
+      const btn = $("#btnPin");
+      if(!btn) return;
+      const fav = isFav(id);
+      btn.innerHTML = fav
+        ? `<i class="fa-solid fa-bookmark"></i> <span>${$("#t_pin")?.textContent || "Pin Favorite"}</span>`
+        : `<i class="fa-regular fa-bookmark"></i> <span>${$("#t_pin")?.textContent || "Pin Favorite"}</span>`;
+    }
+
+    /***********************
+     * Downloader Rendering
+     ***********************/
+    const state = {
+      current: null, // { id, fetchedAt, sizes: [{key,label,url,available,w,h}], bestKey, bestUrl }
+      lastPreviewUrl: ""
+    };
+
+    function setPreview(url){
+      const safeUrl = url || "";
+      state.lastPreviewUrl = safeUrl;
+      // set to preview frames
+      ["#phoneImg","#deskImg","#sideImg1","#sideImg2"].forEach(sel=>{
+        const img = $(sel);
+        if(img) img.src = safeUrl || "";
+      });
+    }
+
+    function buildThumbCard(item, bestKey){
+      const available = item.available === true;
+      const badgeClass = available ? "ok" : "bad";
+      const badgeText = available ? "Available" : "Not found";
+      const resText = available && item.w && item.h ? `${item.w}×${item.h}` : "—";
+      const isBest = available && item.key === bestKey;
+
+      return `
+        <div class="thumb-card ${isBest ? "best" : ""}" data-thumb="${item.key}">
+          <div class="thumb-top">
+            <div class="left">
+              <strong>${item.label}${isBest ? " • Best" : ""}</strong>
+              <span>${item.hint || ""}</span>
+            </div>
+            <span class="badge ${badgeClass}">${badgeText}</span>
+          </div>
+
+          <div class="thumb-img">
+            ${available
+              ? `<img src="${item.url}" alt="${item.label} thumbnail" loading="lazy" />`
+              : `<div class="center note"><i class="fa-regular fa-image"></i> Not available</div>`
+            }
+          </div>
+
+          <div class="thumb-meta">
+            <div class="meta-left">
+              <span class="chip"><i class="fa-solid fa-ruler-combined"></i> ${resText}</span>
+              <span class="chip"><i class="fa-solid fa-link"></i> JPG</span>
+            </div>
+            <div class="meta-right">
+              <button class="iconbtn" data-action="preview" data-url="${item.url}" title="Preview this size" aria-label="Preview">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="thumb-actions">
+            <button class="btn ${available ? "primary" : "soft"} sm" data-action="download" data-url="${item.url}" ${available ? "" : "disabled"}>
+              <i class="fa-solid fa-download"></i> Download
+            </button>
+            <button class="btn soft sm" data-action="open" data-url="${item.url}" ${available ? "" : "disabled"}>
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open
+            </button>
+            <button class="btn soft sm" data-action="copy" data-url="${item.url}" ${available ? "" : "disabled"}>
+              <i class="fa-solid fa-copy"></i> Copy URL
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderThumbs(){
+      const cur = state.current;
+      if(!cur) return;
+
+      const grid = $("#thumbGrid");
+      const availCount = cur.sizes.filter(s => s.available).length;
+      $("#availChip").textContent = `${availCount}/${cur.sizes.length} available`;
+
+      grid.innerHTML = cur.sizes.map(s => buildThumbCard(s, cur.bestKey)).join("");
+
+      // initial preview uses best
+      setPreview(cur.bestUrl);
+
+      // update info
+      $("#videoIdText").textContent = cur.id;
+      $("#bestSizeText").textContent = `${cur.bestLabel} • ${cur.bestW && cur.bestH ? (cur.bestW + "×" + cur.bestH) : "—"}`;
+      $("#fetchedAtText").textContent = formatLocal(cur.fetchedAt);
+      updatePinButton(cur.id);
+    }
+
+    async function copyText(text){
+      try{
+        if(navigator.clipboard && window.isSecureContext){
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      }catch{}
+      // fallback
+      try{
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position="fixed";
+        ta.style.left="-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        return true;
+      }catch{
+        return false;
+      }
+    }
+
+    function openUrl(url){
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    function downloadUrl(url, filename){
+      // Attempt HTML download first (may be ignored for cross-origin)
+      try{
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename || "thumbnail.jpg";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        // if browser ignores download, user will still get open/new tab behavior via manual option
+        showToast("Download requested", "fa-download");
+      }catch{
+        openUrl(url);
+      }
+    }
+
+    async function fetchThumbnailsFromUrl(raw){
+      setBanner();
+      const parsed = parseYouTubeUrl(raw);
+      if(!parsed.ok){
+        const msg =
+          parsed.error === "EMPTY" ? "Please paste a YouTube link."
+          : parsed.error === "INVALID_URL" ? "Invalid URL. Please paste a valid YouTube link."
+          : parsed.error === "NO_VIDEO_ID" ? "Could not find a Video ID in that link."
+          : "Could not parse YouTube link.";
+        showToast(msg, "fa-triangle-exclamation");
+        return;
+      }
+      if(!isOnline()){
+        showToast("You're offline. Reconnect and try again.", "fa-wifi");
+        return;
+      }
+
+      const id = parsed.id;
+      const sizes = buildThumbUrls(id);
+
+      // UI loading
+      $("#availChip").textContent = "Checking…";
+      $("#resultArea").classList.remove("hide");
+      $("#emptyState").classList.add("hide");
+      $("#thumbGrid").innerHTML = `
+        <div class="box" style="grid-column: 1 / -1;">
+          <div class="note"><i class="fa-solid fa-spinner fa-spin"></i> Checking available sizes…</div>
+        </div>
+      `;
+
+      const tested = [];
+      for(const s of sizes){
+        // sequential to avoid too many simultaneous requests (safer)
+        const r = await testImage(s.url, 6500);
+        tested.push({ ...s, available: r.ok, w: r.w || 0, h: r.h || 0 });
+      }
+
+      const best = tested.find(x => x.available && x.key === "maxresdefault")
+        || tested.find(x => x.available && x.key === "sddefault")
+        || tested.find(x => x.available && x.key === "hqdefault")
+        || tested.find(x => x.available && x.key === "mqdefault")
+        || tested.find(x => x.available && x.key === "default")
+        || tested[0];
+
+      const cur = {
+        id,
+        fetchedAt: nowISO(),
+        sizes: tested,
+        bestKey: best?.key || "hqdefault",
+        bestLabel: best?.label || "HQ",
+        bestUrl: best?.url || "",
+        bestW: best?.w || 0,
+        bestH: best?.h || 0
+      };
+      state.current = cur;
+
+      renderThumbs();
+
+      // Add to history only if at least one is available
+      if(tested.some(s => s.available)){
+        addToHistory({
+          id: cur.id,
+          fetchedAt: cur.fetchedAt,
+          bestKey: cur.bestKey,
+          bestLabel: cur.bestLabel,
+          bestUrl: cur.bestUrl,
+          bestW: cur.bestW,
+          bestH: cur.bestH
+        });
+      }else{
+        showToast("No thumbnails found (video may be private/unavailable).", "fa-triangle-exclamation");
+      }
+    }
+
+    /***********************
+     * History Rendering
+     ***********************/
+    function itemCard(entry, isFavorite=false){
+      const title = `${entry.id}`;
+      const sub = `${entry.bestLabel} • ${entry.bestW && entry.bestH ? (entry.bestW + "×" + entry.bestH) : "—"} • ${formatLocal(entry.fetchedAt)}`;
+      const favTag = isFavorite ? `<span class="tag fav"><i class="fa-solid fa-bookmark"></i> Fav</span>` : "";
+      return `
+        <div class="item" data-entry="${entry.id}">
+          <div class="left">
+            <div class="mini">${entry.bestUrl ? `<img src="${entry.bestUrl}" alt="thumbnail" loading="lazy">` : ""}</div>
+            <div class="meta">
+              <strong title="${title}">${title}</strong>
+              <span>${sub}</span>
+              ${favTag}
+            </div>
+          </div>
+          <div class="right">
+            <button class="btn soft sm" data-hist="open" data-url="${entry.bestUrl}" title="Open"><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+            <button class="btn soft sm" data-hist="copy" data-url="${entry.bestUrl}" title="Copy URL"><i class="fa-solid fa-copy"></i></button>
+            <button class="btn primary sm" data-hist="use" data-id="${entry.id}" title="Use in downloader"><i class="fa-solid fa-bolt"></i></button>
+            <button class="btn soft sm" data-hist="fav" data-id="${entry.id}" title="Toggle favorite"><i class="fa-solid fa-bookmark"></i></button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHistory(){
+      const q = ($("#historySearch")?.value || "").trim().toLowerCase();
+      const recent = loadHistory().filter(x => {
+        if(!q) return true;
+        return (x.id || "").toLowerCase().includes(q) || (x.bestLabel || "").toLowerCase().includes(q) || (x.bestKey || "").toLowerCase().includes(q);
+      });
+      const favsAll = loadFavorites();
+      const favs = favsAll.filter(x => {
+        if(!q) return true;
+        return (x.id || "").toLowerCase().includes(q) || (x.bestLabel || "").toLowerCase().includes(q);
+      });
+
+      $("#recentCount").textContent = String(recent.length);
+      $("#favCount").textContent = String(favs.length);
+
+      $("#recentList").innerHTML = recent.length ? recent.map(e => itemCard(e, false)).join("") :
+        `<div class="box"><div class="note"><i class="fa-regular fa-clock"></i> No recent history.</div></div>`;
+
+      $("#favList").innerHTML = favs.length ? favs.map(e => itemCard(e, true)).join("") :
+        `<div class="box"><div class="note"><i class="fa-regular fa-bookmark"></i> No favorites pinned yet.</div></div>`;
+    }
+
+    function getEntryById(id){
+      const inHist = loadHistory().find(x => x.id === id);
+      if(inHist) return inHist;
+      const inFav = loadFavorites().find(x => x.id === id);
+      return inFav || null;
+    }
+
+    /***********************
+     * Contrast helpers
+     ***********************/
+    function hexToRgb(hex){
+      const h = (hex || "").trim();
+      if(!/^#([0-9a-fA-F]{6})$/.test(h)) return null;
+      const v = parseInt(h.slice(1), 16);
+      return { r:(v>>16)&255, g:(v>>8)&255, b:v&255 };
+    }
+
+    function srgbToLin(c){
+      c = c/255;
+      return (c <= 0.04045) ? (c/12.92) : Math.pow((c+0.055)/1.055, 2.4);
+    }
+
+    function relLuminance(rgb){
+      const r = srgbToLin(rgb.r);
+      const g = srgbToLin(rgb.g);
+      const b = srgbToLin(rgb.b);
+      return 0.2126*r + 0.7152*g + 0.0722*b;
+    }
+
+    function contrastRatio(hex1, hex2){
+      const a = hexToRgb(hex1), b = hexToRgb(hex2);
+      if(!a || !b) return null;
+      const L1 = relLuminance(a);
+      const L2 = relLuminance(b);
+      const hi = Math.max(L1, L2), lo = Math.min(L1, L2);
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    function updateContrastUI(){
+      const tx = ($("#textHex").value || "").trim();
+      const bg = ($("#bgHex").value || "").trim();
+      const ratio = contrastRatio(tx, bg);
+      const badge = $("#contrastBadge");
+      const note = $("#contrastNote");
+
+      if(!ratio){
+        badge.textContent = "Invalid";
+        badge.className = "badge bad";
+        note.textContent = "Please enter valid hex colors like #ffffff and #000000.";
+        return;
+      }
+      const r = Math.round(ratio * 100) / 100;
+      badge.textContent = r + ":1";
+      let level = "Good";
+      let cls = "ok";
+      if(r < 3){ level = "Poor"; cls="bad"; }
+      else if(r < 4.5){ level = "Okay"; cls=""; }
+      badge.className = "badge " + (cls || "");
+      note.textContent = (r >= 4.5)
+        ? "Great! This usually passes for normal text. Your thumbnail text should be readable."
+        : (r >= 3)
+          ? "Decent, but might be hard on mobile. Consider stronger contrast or adding a stroke/shadow."
+          : "Low contrast. Increase contrast or add outline/shadow for readability.";
+    }
+
+    /***********************
+     * Auto-check (optional pixel sampling)
+     ***********************/
+    async function runAutoCheckFromImage(imgEl){
+      const resEl = $("#autoCheckResult");
+      if(!imgEl || !imgEl.src){
+        resEl.textContent = "No image selected. Fetch a thumbnail or upload an image.";
+        return;
+      }
+      resEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sampling pixels…`;
+
+      const canvas = document.createElement("canvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently:true });
+
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.referrerPolicy = "no-referrer";
+
+      const src = imgEl.src;
+      const withBust = src + (src.includes("?") ? "&" : "?") + "c=" + Date.now();
+
+      await new Promise((resolve)=>{
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = withBust;
+      });
+
+      if(!img.naturalWidth){
+        resEl.textContent = "Could not load image for sampling. Try a different size or use the manual tool.";
+        return;
+      }
+
+      // Downscale to small sample for speed
+      const w = 80, h = 45; // 16:9
+      canvas.width = w;
+      canvas.height = h;
+
+      try{
+        ctx.drawImage(img, 0, 0, w, h);
+        const data = ctx.getImageData(0, 0, w, h).data;
+
+        // Average luminance + simple contrast proxy (std dev)
+        let sum = 0;
+        const lum = new Float32Array(w*h);
+        for(let i=0, p=0; i<data.length; i+=4, p++){
+          const r = data[i], g = data[i+1], b = data[i+2];
+          const L = 0.2126*srgbToLin(r) + 0.7152*srgbToLin(g) + 0.0722*srgbToLin(b);
+          lum[p] = L;
+          sum += L;
+        }
+        const mean = sum / lum.length;
+        let varSum = 0;
+        for(let i=0;i<lum.length;i++){
+          const d = lum[i] - mean;
+          varSum += d*d;
+        }
+        const std = Math.sqrt(varSum / lum.length);
+
+        // Interpret
+        // mean ~ brightness, std ~ contrast/texture
+        const brightness = Math.round(mean * 100);
+        const contrast = Math.round(std * 100);
+
+        let verdict = "Good";
+        let icon = "fa-circle-check";
+        let advice = "Looks reasonably vivid. Still test on mobile to confirm text readability.";
+
+        if(contrast < 6){
+          verdict = "Low Contrast";
+          icon = "fa-triangle-exclamation";
+          advice = "The image looks low-contrast. Add bold text outline/shadow and simplify background.";
+        }else if(contrast < 10){
+          verdict = "Okay";
+          icon = "fa-circle-check";
+          advice = "Moderate contrast. For mobile CTR, consider stronger separation between subject and background.";
+        }
+
+        resEl.innerHTML =
+          `<strong>${verdict}</strong><br>` +
+          `Brightness: <strong>${brightness}/100</strong> • Contrast proxy: <strong>${contrast}/100</strong><br>` +
+          `<span class="note">${advice}</span>`;
+
+        showToast("Auto-check completed", icon);
+      }catch(e){
+        resEl.textContent =
+          "Auto-check blocked by browser (cross-origin pixel access). This is normal. Use the Manual Contrast Tool (recommended) or upload an image file.";
+        showToast("Auto-check blocked (use manual)", "fa-triangle-exclamation");
+      }
+    }
+
+    /***********************
+     * Hooks + Hashtags
+     ***********************/
+    function generateHooks(topic){
+      const t = (topic || "").trim();
+      if(!t) return [];
+      const templates = [
+        `Before you buy ${t}… watch this`,
+        `${t}: 5 things nobody tells you`,
+        `I tested ${t} for 7 days — results`,
+        `${t} mistakes to avoid (quick guide)`,
+        `${t} vs ${t} — which is better?`,
+        `The simple way to improve ${t} today`,
+        `Stop doing this with ${t}`,
+        `${t} checklist: do this first`,
+        `If you like ${t}, try this`,
+        `${t} explained in 60 seconds`,
+        `My honest take on ${t}`,
+        `${t} upgrade you’ll actually notice`
+      ];
+      // add variety
+      const extra = [
+        `Top ${t} tips for beginners`,
+        `What I wish I knew about ${t}`,
+        `${t} — quick setup guide`,
+        `${t} essentials in one list`,
+        `${t} myth vs reality`
+      ];
+      const all = templates.concat(extra);
+      // shuffle
+      for(let i=all.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [all[i],all[j]] = [all[j],all[i]];
+      }
+      return all.slice(0, 12);
+    }
+
+    function generateHashtags(topic){
+      const t = (topic || "").trim().toLowerCase();
+      if(!t) return [];
+      const cleaned = t.replace(/[^a-z0-9 ]/g, " ").trim().replace(/\s+/g, " ");
+      const tokens = cleaned.split(" ").filter(Boolean).slice(0, 3);
+      const base = [
+        "youtube", "youtuber", "contentcreator", "creator", "video", "videoediting",
+        "thumbnail", "youtubetips", "growth", "seo", "howto", "tutorial", "tech",
+        "shorts", "reels", "trending", "learn", "tips", "guide", "newvideo"
+      ];
+      const topicTags = [];
+      if(tokens.length){
+        // combine tokens into a few forms
+        const joined = tokens.join("");
+        topicTags.push(joined);
+        topicTags.push(tokens.join("_"));
+        tokens.forEach(tok=>{
+          topicTags.push(tok);
+          topicTags.push(tok + "tips");
+          topicTags.push(tok + "guide");
+        });
+      }
+      const set = new Set();
+      topicTags.concat(base).forEach(x=>{
+        const tag = String(x).replace(/[^a-z0-9_]/g,"");
+        if(tag && tag.length <= 26) set.add("#"+tag);
+      });
+      // keep 25 max
+      return Array.from(set).slice(0, 25);
+    }
+
+    /***********************
+     * FAQ Data + JSON-LD
+     ***********************/
+    const FAQ = [
+      { q:"Is it legal to download YouTube thumbnails?", a:"Thumbnails are owned by their creators/YouTube. This tool only generates public thumbnail URLs. Use thumbnails responsibly and get permission if you reuse them in a way that requires rights." },
+      { q:"Why is MaxRes not available sometimes?", a:"Some videos don’t have a MaxRes thumbnail. In that case, YouTube may only provide HQ/MQ/SD sizes. This tool automatically highlights the best available option." },
+      { q:"Does it support YouTube Shorts?", a:"Yes. Paste Shorts links and the tool will extract the correct Video ID." },
+      { q:"Do you store my links or data?", a:"No server storage. History/favorites are saved locally in your browser (localStorage) only." },
+      { q:"Why does the download button open a new tab?", a:"Some browsers block cross-origin downloads. If direct download is blocked, opening the image lets you save it manually." },
+      { q:"Can I use this in a WebView app?", a:"Yes. This is a single-file HTML app with vanilla JavaScript, compatible with GitHub Pages, InfinityFree, Blogger, HopWeb, and Sketchware WebView." },
+      { q:"What if a thumbnail shows 404 / not found?", a:"The video may be private/unavailable, or that particular size isn’t provided. Try another size (HQ/MQ/SD) — best available is highlighted automatically." },
+      { q:"Does this tool require YouTube API?", a:"No. It does not use YouTube Data API. It simply builds the standard thumbnail URLs from the Video ID and checks availability." },
+      { q:"Can I improve CTR with this tool?", a:"Use the preview frames and readability tools to verify mobile readability. Keep text short, increase contrast, and focus on one subject." },
+      { q:"Is it AdSense-friendly?", a:"Yes, when used as a utility tool with original content and clear policy pages (Privacy/Terms/Disclaimer). Avoid hosting copyrighted downloads." }
+    ];
+
+    function renderFAQ(container){
+      const html = FAQ.map((x, idx)=>`
+        <div class="box" style="margin-top:${idx?10:0}px;">
+          <div class="note"><strong>Q:</strong> ${escapeHtml(x.q)}</div>
+          <div class="note mt8"><strong>A:</strong> ${escapeHtml(x.a)}</div>
+        </div>
+      `).join("");
+      container.innerHTML = html;
+    }
+
+    function escapeHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    function buildFaqJsonLd(){
+      const obj = {
+        "@context":"https://schema.org",
+        "@type":"FAQPage",
+        "mainEntity": FAQ.map(x=>({
+          "@type":"Question",
+          "name": x.q,
+          "acceptedAnswer": { "@type":"Answer", "text": x.a }
+        }))
+      };
+      $("#jsonld-faq").textContent = JSON.stringify(obj);
+    }
+
+    /***********************
+     * Global Search (tools + FAQ + history)
+     ***********************/
+    function globalSearch(q){
+      const query = (q||"").trim().toLowerCase();
+      if(!query) return;
+
+      // check in FAQ
+      const hitFaq = FAQ.find(x => x.q.toLowerCase().includes(query) || x.a.toLowerCase().includes(query));
+      if(hitFaq){
+        showScreen("home");
+        showToast("Found in FAQ", "fa-magnifying-glass");
+        $("#btnHelp").classList.add("pulse");
+        // expand FAQ on home by scrolling
+        setTimeout(()=>{
+          const details = $("#screen-home details");
+          if(details) details.open = true;
+          details?.scrollIntoView({behavior: (document.documentElement.dataset.reduceMotion==="1" ? "auto" : "smooth"), block:"start"});
+        }, 120);
+        return;
+      }
+
+      // check history by video id
+      const entry = loadHistory().find(x => (x.id||"").toLowerCase().includes(query))
+        || loadFavorites().find(x => (x.id||"").toLowerCase().includes(query));
+      if(entry){
+        showScreen("history");
+        $("#historySearch").value = query;
+        renderHistory();
+        showToast("Found in history", "fa-clock-rotate-left");
+        return;
+      }
+
+      // check tools keywords
+      const toolHits = [
+        { k:["download","downloader","thumbnail","maxres","hq","mq","sd","shorts","youtu"], screen:"downloader", msg:"Go to Downloader" },
+        { k:["history","favorite","favourites","recent","pins","bookmark"], screen:"history", msg:"Go to History" },
+        { k:["setting","theme","dark","accent","language","lang","motion"], screen:"settings", msg:"Go to Settings" },
+        { k:["privacy"], screen:"privacy", msg:"Privacy page" },
+        { k:["terms"], screen:"terms", msg:"Terms page" },
+        { k:["disclaimer","legal"], screen:"legal", msg:"Disclaimer page" },
+        { k:["contact","email"], screen:"contact", msg:"Contact page" }
+      ];
+      const hit = toolHits.find(t => t.k.some(kw => query.includes(kw)));
+      if(hit){
+        showScreen(hit.screen);
+        showToast(hit.msg, "fa-magnifying-glass");
+        return;
+      }
+
+      showToast("No results found", "fa-triangle-exclamation");
+    }
+
+    /***********************
+     * Events
+     ***********************/
+    document.addEventListener("click", async (e)=>{
+      const nav = e.target.closest("[data-nav]");
+      if(nav){
+        const target = nav.dataset.nav;
+        showScreen(target);
+        return;
+      }
+
+      // Accent buttons
+      const accentBtn = e.target.closest("[data-accent]");
+      if(accentBtn){
+        const a = accentBtn.dataset.accent;
+        document.documentElement.dataset.accent = a;
+        localStorage.setItem(STORAGE_KEYS.accent, a);
+        showToast("Accent updated", "fa-palette");
+        return;
+      }
+
+      // Language buttons
+      const langBtn = e.target.closest("[data-lang]");
+      if(langBtn){
+        applyLang(langBtn.dataset.lang);
+        showToast("Language updated", "fa-language");
+        return;
+      }
+
+      // Copy/Clear for textareas
+      const copyBtn = e.target.closest("[data-copy]");
+      if(copyBtn){
+        const sel = copyBtn.dataset.copy;
+        const ta = $(sel);
+        const ok = await copyText(ta?.value || "");
+        showToast(ok ? "Copied" : "Copy failed", ok ? "fa-copy" : "fa-triangle-exclamation");
+        return;
+      }
+      const clearBtn = e.target.closest("[data-clear]");
+      if(clearBtn){
+        const sel = clearBtn.dataset.clear;
+        const ta = $(sel);
+        if(ta) ta.value = "";
+        showToast("Cleared", "fa-broom");
+        return;
+      }
+
+      // Thumb actions
+      const ta = e.target.closest("[data-action]");
+      if(ta && state.current){
+        const action = ta.dataset.action;
+        const url = ta.dataset.url;
+        if(!url) return;
+
+        if(action === "preview"){
+          setPreview(url);
+          showToast("Preview updated", "fa-eye");
+        }else if(action === "open"){
+          openUrl(url);
+        }else if(action === "copy"){
+          const ok = await copyText(url);
+          showToast(ok ? "URL copied" : "Copy failed", ok ? "fa-copy" : "fa-triangle-exclamation");
+        }else if(action === "download"){
+          const key = ta.closest(".thumb-card")?.dataset.thumb || "thumbnail";
+          downloadUrl(url, `${state.current.id}_${key}.jpg`);
+        }
+        return;
+      }
+
+      // History actions
+      const ha = e.target.closest("[data-hist]");
+      if(ha){
+        const type = ha.dataset.hist;
+        const url = ha.dataset.url;
+        const id = ha.dataset.id;
+
+        if(type === "open" && url) openUrl(url);
+        if(type === "copy" && url){
+          const ok = await copyText(url);
+          showToast(ok ? "URL copied" : "Copy failed", ok ? "fa-copy" : "fa-triangle-exclamation");
+        }
+        if(type === "use" && id){
+          const entry = getEntryById(id);
+          if(entry){
+            showScreen("downloader");
+            $("#ytUrl").value = "https://youtu.be/" + entry.id;
+            await fetchThumbnailsFromUrl($("#ytUrl").value);
+            showToast("Loaded from history", "fa-bolt");
+          }
+        }
+        if(type === "fav" && id){
+          const entry = getEntryById(id);
+          if(entry) toggleFavorite(entry);
+        }
+        return;
+      }
+    });
+
+    // Fetch button
+    $("#btnFetch").addEventListener("click", ()=> fetchThumbnailsFromUrl($("#ytUrl").value));
+    $("#ytUrl").addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){
+        e.preventDefault();
+        fetchThumbnailsFromUrl($("#ytUrl").value);
+      }
+    });
+
+    $("#btnPaste").addEventListener("click", async ()=>{
+      try{
+        const text = await navigator.clipboard.readText();
+        if(text){
+          $("#ytUrl").value = text.trim();
+          showToast("Pasted from clipboard", "fa-paste");
+        }else{
+          showToast("Clipboard empty", "fa-triangle-exclamation");
+        }
+      }catch{
+        showToast("Paste not allowed. Long-press and paste.", "fa-triangle-exclamation");
+      }
+    });
+
+    $("#btnClear").addEventListener("click", ()=>{
+      $("#ytUrl").value = "";
+      $("#resultArea").classList.add("hide");
+      $("#emptyState").classList.remove("hide");
+      $("#thumbGrid").innerHTML = "";
+      state.current = null;
+      showToast("Cleared", "fa-broom");
+    });
+
+    $("#btnExample").addEventListener("click", ()=>{
+      $("#ytUrl").value = "https://www.youtube.com/watch?v=dQw4w9WgXcQ";
+      showToast("Example added", "fa-wand-magic-sparkles");
+    });
+
+    // Help button
+    $("#btnHelp").addEventListener("click", ()=>{
+      showScreen("home");
+      const d = $("#screen-home details");
+      if(d) d.open = true;
+      showToast("Opened FAQ", "fa-circle-question");
+      setTimeout(()=> d?.scrollIntoView({behavior: (document.documentElement.dataset.reduceMotion==="1" ? "auto" : "smooth"), block:"start"}), 120);
+    });
+
+    // Theme toggle buttons
+    function toggleTheme(){
+      const cur = document.documentElement.dataset.theme || "light";
+      const next = (cur === "dark") ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem(STORAGE_KEYS.theme, next);
+      showToast(next === "dark" ? "Dark mode" : "Light mode", "fa-moon");
+      // update icon
+      $("#btnTheme i").className = "fa-solid " + (next === "dark" ? "fa-sun" : "fa-moon");
+    }
+    $("#btnTheme").addEventListener("click", toggleTheme);
+    $("#toggleThemeBtn").addEventListener("click", toggleTheme);
+
+    // Reduced motion
+    $("#toggleMotionBtn").addEventListener("click", ()=>{
+      const cur = document.documentElement.dataset.reduceMotion === "1";
+      document.documentElement.dataset.reduceMotion = cur ? "0" : "1";
+      localStorage.setItem(STORAGE_KEYS.reduceMotion, document.documentElement.dataset.reduceMotion);
+      showToast(document.documentElement.dataset.reduceMotion === "1" ? "Reduced motion ON" : "Reduced motion OFF", "fa-universal-access");
+    });
+
+    // Best actions
+    $("#btnBestOpen").addEventListener("click", ()=>{
+      if(state.current?.bestUrl) openUrl(state.current.bestUrl);
+    });
+    $("#btnBestCopy").addEventListener("click", async ()=>{
+      const url = state.current?.bestUrl;
+      if(!url) return;
+      const ok = await copyText(url);
+      showToast(ok ? "Best URL copied" : "Copy failed", ok ? "fa-copy" : "fa-triangle-exclamation");
+    });
+    $("#btnBestDownload").addEventListener("click", ()=>{
+      const url = state.current?.bestUrl;
+      if(!url || !state.current) return;
+      downloadUrl(url, `${state.current.id}_${state.current.bestKey}.jpg`);
+    });
+    $("#btnPin").addEventListener("click", ()=>{
+      if(!state.current) return;
+      const entry = {
+        id: state.current.id,
+        fetchedAt: state.current.fetchedAt,
+        bestKey: state.current.bestKey,
+        bestLabel: state.current.bestLabel,
+        bestUrl: state.current.bestUrl,
+        bestW: state.current.bestW,
+        bestH: state.current.bestH
+      };
+      toggleFavorite(entry);
+    });
+
+    // History controls
+    $("#historySearch").addEventListener("input", renderHistory);
+    $("#btnClearHistory").addEventListener("click", ()=>{
+      localStorage.removeItem(STORAGE_KEYS.history);
+      renderHistory();
+      showToast("History cleared", "fa-trash");
+    });
+
+    // Contact
+    $("#btnContactClear").addEventListener("click", ()=>{
+      $("#cName").value = "";
+      $("#cEmail").value = "";
+      $("#cMsg").value = "";
+      showToast("Cleared", "fa-broom");
+    });
+    $("#btnMailto").addEventListener("click", ()=>{
+      const name = ($("#cName").value || "").trim();
+      const email = ($("#cEmail").value || "").trim();
+      const msg = ($("#cMsg").value || "").trim();
+      const subject = encodeURIComponent("Website Contact: YouTube Thumbnail Downloader");
+      const body = encodeURIComponent(
+        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${msg}\n\n---\nSent from the website contact form.`
+      );
+      // Replace recipient with your email:
+      const recipient = ""; // e.g. "youremail@example.com"
+      const href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      window.location.href = href;
+    });
+
+    // Contrast tool sync
+    function syncHexInputs(){
+      const t = $("#textColor").value;
+      const b = $("#bgColor").value;
+      $("#textHex").value = t;
+      $("#bgHex").value = b;
+    }
+    $("#textColor").addEventListener("input", ()=>{ $("#textHex").value = $("#textColor").value; });
+    $("#bgColor").addEventListener("input", ()=>{ $("#bgHex").value = $("#bgColor").value; });
+    $("#textHex").addEventListener("input", ()=>{
+      const v = $("#textHex").value.trim();
+      if(/^#([0-9a-fA-F]{6})$/.test(v)) $("#textColor").value = v;
+    });
+    $("#bgHex").addEventListener("input", ()=>{
+      const v = $("#bgHex").value.trim();
+      if(/^#([0-9a-fA-F]{6})$/.test(v)) $("#bgColor").value = v;
+    });
+    $("#btnContrast").addEventListener("click", ()=> updateContrastUI());
+    $("#btnSwap").addEventListener("click", ()=>{
+      const t = $("#textHex").value;
+      $("#textHex").value = $("#bgHex").value;
+      $("#bgHex").value = t;
+      $("#textColor").value = $("#textHex").value;
+      $("#bgColor").value = $("#bgHex").value;
+      updateContrastUI();
+      showToast("Swapped colors", "fa-right-left");
+    });
+
+    // Auto-check buttons
+    $("#btnAutoCheck").addEventListener("click", ()=>{
+      // try using best preview image if available, else first available size
+      const imgEl = $("#phoneImg");
+      runAutoCheckFromImage(imgEl);
+    });
+    $("#fileThumb").addEventListener("change", (e)=>{
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      const url = URL.createObjectURL(file);
+      // load into previews as well
+      setPreview(url);
+      $("#autoCheckResult").textContent = "Loaded uploaded image. Click 'Run Auto-check'.";
+      showToast("Image loaded", "fa-upload");
+    });
+
+    // Hooks / Tags
+    $("#btnHooks").addEventListener("click", ()=>{
+      const topic = $("#topicHooks").value;
+      const list = generateHooks(topic);
+      $("#hooksOut").value = list.length ? list.map(x => "• " + x).join("\n") : "";
+      showToast(list.length ? "Hooks generated" : "Enter a topic", list.length ? "fa-lightbulb" : "fa-triangle-exclamation");
+    });
+    $("#btnTags").addEventListener("click", ()=>{
+      const topic = $("#topicTags").value;
+      const list = generateHashtags(topic);
+      $("#tagsOut").value = list.length ? list.join(" ") : "";
+      showToast(list.length ? "Hashtags generated" : "Enter a topic", list.length ? "fa-hashtag" : "fa-triangle-exclamation");
+    });
+
+    // Global search input
+    $("#globalSearch").addEventListener("keydown", (e)=>{
+      if(e.key === "Enter"){
+        e.preventDefault();
+        globalSearch($("#globalSearch").value);
+      }
+    });
+
+    // Online/offline
+    window.addEventListener("online", ()=>{ setBanner(); showToast("Back online", "fa-wifi"); });
+    window.addEventListener("offline", ()=>{ setBanner(); showToast("Offline", "fa-wifi"); });
+
+    /***********************
+     * Init
+     ***********************/
+    function initSettings(){
+      // Theme
+      const theme = localStorage.getItem(STORAGE_KEYS.theme) || "light";
+      document.documentElement.dataset.theme = theme;
+      $("#btnTheme i").className = "fa-solid " + (theme === "dark" ? "fa-sun" : "fa-moon");
+
+      // Accent
+      const accent = localStorage.getItem(STORAGE_KEYS.accent) || "purple";
+      document.documentElement.dataset.accent = accent;
+
+      // Reduce motion
+      const rm = localStorage.getItem(STORAGE_KEYS.reduceMotion) || "0";
+      document.documentElement.dataset.reduceMotion = rm;
+
+      // Language
+      const lang = localStorage.getItem(STORAGE_KEYS.lang) || "en";
+      applyLang(lang);
+    }
+
+    function initFAQ(){
+      const homeFaq = $("#faqContentHome");
+      if(homeFaq) renderFAQ(homeFaq);
+      buildFaqJsonLd();
+    }
+
+    function initNavDelegation(){
+      // Make brand clickable with keyboard
+      $(".brand").addEventListener("keydown", (e)=>{
+        if(e.key === "Enter" || e.key === " "){
+          e.preventDefault();
+          showScreen("home");
+        }
+      });
+    }
+
+    function initDownloaderDelegation(){
+      // delegate clicks from thumb grid
+      $("#thumbGrid").addEventListener("click", async (e)=>{
+        const btn = e.target.closest("[data-action]");
+        if(!btn) return;
+        // handled globally already, but keep for safety
+      });
+    }
+
+    function initHistoryDelegation(){
+      $("#recentList").addEventListener("click", (e)=>{ /* handled globally */ });
+      $("#favList").addEventListener("click", (e)=>{ /* handled globally */ });
+    }
+
+    function initMetaLinks(){
+      // Set canonical/og:url to current origin+path if possible
+      try{
+        const url = location.origin + location.pathname;
+        const can = document.querySelector('link[rel="canonical"]');
+        if(can) can.href = url;
+        const ogUrl = document.querySelector('meta[property="og:url"]');
+        if(ogUrl) ogUrl.content = url;
+
+        // Also update JSON-LD website URL
+        const jsonEl = $("#jsonld-website");
+        const obj = safeJsonParse(jsonEl.textContent, null);
+        if(obj){
+          obj.url = url;
+          if(obj.potentialAction && obj.potentialAction.target){
+            obj.potentialAction.target = url + "?q={search_term_string}";
+          }
+          jsonEl.textContent = JSON.stringify(obj);
+        }
+      }catch{}
+    }
+
+    // initial render
+    initSettings();
+    initFAQ();
+    initNavDelegation();
+    initDownloaderDelegation();
+    initHistoryDelegation();
+    initMetaLinks();
+    setBanner();
+    syncHexInputs();
+    updateContrastUI();
+    renderHistory();
+    initHash();
+
+    // If user loads directly on a hash screen
+    window.addEventListener("hashchange", initHash);
+
+  </script>
+</body>
+</html>
